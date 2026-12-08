@@ -16,15 +16,15 @@
 <body>
 <main>
   <h1>Ritorno dalla banca</h1>
-  <p>Sto riportando il browser sull'app Finanze, su questo computer…</p>
-  <noscript><p>Serve JavaScript per tornare all'app. Riapri l'app su <code>http://127.0.0.1:8766</code> e riprova il collegamento.</p></noscript>
+  <p>Sto riportando il browser sull'app Finanze (serve Tailscale acceso)…</p>
+  <noscript><p>Serve JavaScript per tornare all'app. Riapri l'app su <code>https://rufus-server.tail592227.ts.net:8443</code> e riprova il collegamento.</p></noscript>
 </main>
 <script>
 /* Pagina di rimbalzo: Enable Banking accetta come indirizzo di ritorno solo indirizzi https.
    Questa pagina non ha server, non salva e non invia nulla: legge i parametri dall'indirizzo e rimanda subito
    il browser all'app, che gira su questo computer. Inoltra solo "code", "state" ed "error". */
 (function () {
-  var APP = "http://127.0.0.1:8766/api/banca/ritorno";   // la porta deve essere quella dell'app (Avvia.bat: 8766)
+  var APP = "https://rufus-server.tail592227.ts.net:8443/api/banca/ritorno";   // app sul server, raggiungibile solo con Tailscale acceso
   var AMMESSI = ["code", "state", "error"];
   var ricevuti = new URLSearchParams(window.location.search);
   var inviati = new URLSearchParams();
